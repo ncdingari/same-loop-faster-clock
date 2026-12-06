@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Same Loop, Faster Clock: What AI Changes, and Does Not Change, in How Science Gets Done</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reset.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/theme/black.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+
+        @import url('https://fonts.googleapis.com/css2?family=Audiowide&family=Inter:wght@400;700;900&family=Quicksand:wght@400;500;600&display=swap');
+
+        :root {
+            --r-main-font: 'Inter', Helvetica, sans-serif;
+            --r-heading-font: 'Inter', Helvetica, sans-serif;
+            --r-heading-font-weight: 900;
+            --r-main-color: #ffffff;
+            --r-background-color: #050510;
+            /* Deep navy / black */
+            --r-heading-text-transform: none;
+            --r-link-color: #00e5ff;
+            /* Electric blue */
+            --r-link-color-hover: #00b3cc;
+            --r-selection-background-color: #00e5ff;
+            --brand-primary: #0076a3;
+            /* From sciencephalon.com */
+        }
+
+        .sci-logo-container {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            padding: 10px;
+            text-align: left;
+            z-index: 99999;
+            pointer-events: none;
+            transition: transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+            transform-origin: top left;
+            transform: scale(3);
+            /* 300% on first slide */
+        }
+
+        .sci-logo-container.small-logo {
+            transform: translate(0, calc(100vh - 144px)) scale(2);
+            /* 200% on other slides */
+        }
+
+        /* Official lockup, 80% of the previous text wordmark width (168px -> 134.4px before scaling) */
+        .sci-logo-lockup {
+            display: block;
+            width: 134.4px;
+            height: auto;
+        }
+
+        .global-slide-title {
+            position: fixed;
+            top: 30px;
+            left: 40px;
+            font-size: 2.6em;
+            font-weight: 800;
+            font-family: var(--r-heading-font);
+            color: var(--r-main-color);
+            z-index: 99999;
+            pointer-events: none;
+            opacity: 0;
+            transform: translateY(-20px);
+            transition: opacity 0.8s cubic-bezier(0.25, 1, 0.5, 1), transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+            text-shadow: 0 4px 12px rgba(0, 0, 0, 0.9);
+            letter-spacing: -0.02em;
+        }
+
+        .global-slide-title.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal .accent {
+            color: #00e5ff;
+        }
+
+        .reveal h1,
+        .reveal h2,
+        .reveal h3,
+        .reveal h4 {
+            letter-spacing: -0.02em;
+            line-height: 1.1;
+            margin-bottom: 0.5em;
+        }
+
+        .reveal p {
+            font-size: 1.4em;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .reveal .slide-number {
+            color: #00e5ff;
+            background-color: transparent;
+        }
+
+        /* --- Background Animations --- */
+        @keyframes kenBurnsBackground {
+            from {
+                transform: scale(1);
+            }
+
+            to {
+                transform: scale(1.15);
+            }
+        }
+
+        .ken-burns-bg .reveal-viewport,
+        .ken-burns-bg .slide-background-content {
+            animation: kenBurnsBackground 40s ease-in-out infinite alternate !important;
+        }
+
+        /* --- Slide 2B Ancestry Animations --- */
+        .ancestry-container {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+        }
+
+        .ancestry-flow {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: fit-content;
+            margin-top: 0px;
+            transform: scale(0.65);
+            transform-origin: top center;
+        }
+
+        .a-row {
+            display: flex;
+            flex-direction: row;
+            justify-content: center;
+            align-items: center;
+            width: auto;
+        }
+
+        .a-node {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            width: 130px;
+            z-index: 10;
+        }
+
+        .a-node.highlight {
+            width: 220px;
+        }
+
+        .a-avatar {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            border: 3px solid rgba(255, 255, 255, 0.2);
+            object-fit: cover;
+            object-position: top center;
+            margin-bottom: 12px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+            transition: all 0.4s ease;
+            background-color: #1a1a2e;
+        }
+
+        .a-node.highlight .a-avatar {
+            width: 180px;
+            height: 180px;
+            border: 5px solid var(--r-link-color);
+            box-shadow: 0 0 35px rgba(0, 229, 255, 0.6);
+            transform: scale(1.05);
+        }
+
+        .bg-white-logo {
+            background-color: white !important;
+            padding: 10px;
+            object-fit: contain;
+        }
+
+        .a-node.highlight .bg-white-logo {
+            padding: 25px;
+        }
+
+        .a-name {
+            font-size: 0.45em;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 2px;
+            line-height: 1.1;
+        }
+
+        .a-node.highlight .a-name {
+            font-size: 0.55em;
+            color: var(--r-link-color);
+            text-shadow: 0 0 10px rgba(0, 229, 255, 0.5);
+        }
+
+        .a-org {
+            font-size: 0.35em;
+            color: #aaaaaa;
+        }
+
+        .a-node.highlight .a-org {
+            font-size: 0.55em;
+            color: #dddddd;
+        }
+
+        .a-nobel {
+            font-size: 0.4em;
+            color: #ffd700;
+            margin-top: 5px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            background: rgba(255, 215, 0, 0.1);
+            padding: 2px 6px;
+            border-radius: 10px;
+            display: inline-block;
+        }
+
+        .a-relation-text {
+            font-size: 0.35em;
+            color: var(--r-link-color);
+            text-transform: none;
+            letter-spacing: 1px;
+            background: rgba(0, 229, 255, 0.1);
+            padding: 3px 6px;
+            border-radius: 4px;
+            white-space: nowrap;
+        }
+
+        .a-arrow {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 1.2em;
+            margin: 0 10px;
+            min-width: 60px;
+        }
+
+        .a-arrow i {
+            margin-bottom: 5px;
+        }
+
+        .a-turn {
+            align-self: flex-end;
+            margin-right: 35px;
+            margin-top: -10px;
+            margin-bottom: -10px;
+        }
+
+        @keyframes fadeInNode {
+            0% {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .present .a-fade-1 {
+            animation: fadeInNode 0.8s ease forwards 0.2s;
+            opacity: 0;
+        }
+
+        .present .a-fade-2 {
+            animation: fadeInNode 0.8s ease forwards 0.6s;
+            opacity: 0;
+        }
+
+        .present .a-fade-3 {
+            animation: fadeInNode 0.8s ease forwards 1.0s;
+            opacity: 0;
+        }
+
+        .present .a-fade-4 {
+            animation: fadeInNode 0.8s ease forwards 1.4s;
+            opacity: 0;
+        }
+
+        .present .a-fade-5 {
+            animation: fadeInNode 0.8s ease forwards 1.8s;
+            opacity: 0;
+        }
+
+        .present .a-fade-6 {
+            animation: fadeInNode 0.8s ease forwards 2.2s;
+            opacity: 0;
+        }
+
+        .present .a-fade-7 {
+            animation: fadeInNode 0.8s ease forwards 2.6s;
+            opacity: 0;
+        }
+
+        .present .a-fade-8 {
+            animation: fadeInNode 0.8s ease forwards 3.0s;
+            opacity: 0;
+        }
+
+        .present .a-fade-9 {
+            animation: fadeInNode 0.8s ease forwards 3.4s;
+            opacity: 0;
+        }
+
+        .present .a-fade-10 {
+            animation: fadeInNode 0.8s ease forwards 3.8s;
+            opacity: 0;
+        }
+
+        .present .a-fade-11 {
+            animation: fadeInNode 0.8s ease forwards 4.2s;
+            opacity: 0;
+        }
+
+        .present .a-fade-12 {
+            animation: fadeInNode 0.8s ease forwards 4.6s;
+            opacity: 0;
+        }
+
+        .present .a-fade-13 {
+            animation: fadeInNode 0.8s ease forwards 5.0s;
+            opacity: 0;
+        }
+
+        .present .a-fade-14 {
+            animation: fadeInNode 0.8s ease forwards 5.4s;
+            opacity: 0;
+        }
+
+        .present .a-fade-15 {
+            animation: fadeInNode 0.8s ease forwards 6.0s;
+            opacity: 0;
+        }
+
+        .present .a-fade-16 {
+            animation: fadeInNode 0.8s ease forwards 6.4s;
+            opacity: 0;
+        }
+
+        .present .a-fade-17 {
+            animation: fadeInNode 0.8s ease forwards 6.8s;
+            opacity: 0;
+        }
+
+        .present .a-fade-18 {
+            animation: fadeInNode 0.8s ease forwards 7.2s;
+            opacity: 0;
+        }
+
+        .present .a-fade-19 {
+            animation: fadeInNode 0.8s ease forwards 7.6s;
+            opacity: 0;
+        }
+
+        .present .a-fade-20 {
+            animation: fadeInNode 0.8s ease forwards 8.0s;
+            opacity: 0;
+        }
+
+        .present .a-fade-21 {
+            animation: fadeInNode 0.8s ease forwards 8.4s;
+            opacity: 0;
+        }
+
+        .present .a-fade-22 {
+            animation: fadeInNode 0.8s ease forwards 8.8s;
+            opacity: 0;
+        }
+
+        .present .a-fade-23 {
+            animation: fadeInNode 0.8s ease forwards 9.2s;
+            opacity: 0;
+        }
+
+        .present .a-fade-24 {
+            animation: fadeInNode 0.8s ease forwards 9.6s;
+            opacity: 0;
+        }
+
+        .present .a-fade-25 {
+            animation: fadeInNode 0.8s ease forwards 10.0s;
+            opacity: 0;
+        }
+
+        .present .a-fade-26 {
+            animation: fadeInNode 0.8s ease forwards 10.4s;
+            opacity: 0;
+        }
+
+        .present .a-fade-27 {
+            animation: fadeInNode 0.8s ease forwards 10.8s;
+            opacity: 0;
+        }
+
+        .present .a-fade-28 {
+            animation: fadeInNode 0.8s ease forwards 11.2s;
+            opacity: 0;
+        }
+
+        .present .a-fade-29 {
+            animation: fadeInNode 0.8s ease forwards 11.6s;
+            opacity: 0;
+        }
+
+        .present .a-fade-30 {
+            animation: fadeInNode 0.8s ease forwards 12.0s;
+            opacity: 0;
+        }
+
+        .present .a-fade-31 {
+            animation: fadeInNode 0.8s ease forwards 12.4s;
+            opacity: 0;
+        }
+
+        /* Smooth canvas show/hide via opacity only — never use display:none on these */
+        canvas[id$="-canvas"] {
+            opacity: 0;
+            transition: opacity 0.6s ease;
+        }
+        /* ===== Same Loop, Faster Clock: deck components ===== */
+        .reveal .accent { color: #00e5ff; text-shadow: 0 0 14px rgba(0, 229, 255, 0.55); }
+        .reveal .gold { color: #ffd700; }
+        .reveal .muted { color: #aaaaaa; }
+        .sl { position: relative; width: 1180px; height: 700px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; text-align: center; font-family: 'Inter', sans-serif; }
+        .reveal .sl h2.t { font-size: 46px; font-weight: 900; color: #fff; margin: 6px 130px 18px; line-height: 1.12; letter-spacing: -0.02em; }
+        .reveal .sl h2.t.wide { margin-left: 20px; margin-right: 20px; }
+        .sl .grow { flex: 1; width: 100%; display: flex; align-items: center; justify-content: center; }
+        .mini-loop { position: absolute; top: -6px; right: -4px; width: 118px; text-align: center; }
+        .mini-loop svg { width: 100px; height: 100px; }
+        .mini-loop .ml-label { font-size: 15px; color: #00e5ff; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; margin-top: -2px; }
+        /* split today vs AI */
+        .split { display: flex; gap: 22px; width: 100%; justify-content: center; align-items: stretch; }
+        .panel { flex: 1; max-width: 520px; border-radius: 16px; padding: 18px 22px; text-align: left; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.12); }
+        .panel.ai { border: 1px solid rgba(0,229,255,0.55); background: rgba(0,229,255,0.06); box-shadow: 0 0 28px rgba(0,229,255,0.12); }
+        .panel .lab { font-size: 17px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #888; margin-bottom: 8px; }
+        .panel.ai .lab { color: #00e5ff; }
+        .panel .lab i { margin-right: 8px; }
+        .panel .txt { font-size: 29px; font-weight: 700; color: #dddddd; line-height: 1.25; }
+        .panel.ai .txt { color: #ffffff; }
+        .vs-arrow { display: flex; align-items: center; color: rgba(255,255,255,0.35); font-size: 30px; }
+        /* discipline chips */
+        .disc { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; width: 100%; margin-top: 22px; }
+        .chip { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.10); border-radius: 14px; padding: 16px 14px 18px; display: flex; flex-direction: column; align-items: center; }
+        .chip .ic { width: 52px; height: 52px; border-radius: 50%; background: #ffffff; color: #050510; display: flex; align-items: center; justify-content: center; font-size: 24px; margin-bottom: 8px; }
+        .chip .dn { font-size: 15px; letter-spacing: 0.12em; text-transform: uppercase; color: #888; font-weight: 700; margin-bottom: 4px; }
+        .chip .dx { font-size: 22px; color: #dddddd; font-weight: 600; line-height: 1.2; }
+        /* verify bar */
+        .verify { margin-top: 20px; margin-left: 350px; align-self: stretch; display: flex; align-items: center; gap: 14px; border-left: 4px solid #ffd700; background: rgba(255,215,0,0.06); padding: 12px 20px; border-radius: 0 12px 12px 0; text-align: left; }
+        .verify .vl { color: #ffd700; font-weight: 900; font-size: 19px; letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap; }
+        .verify .vt { color: #ffffff; font-size: 25px; font-weight: 700; }
+        /* generic cards */
+        .cards { display: grid; gap: 16px; width: 100%; }
+        .card { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.10); border-radius: 16px; padding: 18px 18px; text-align: left; display: flex; flex-direction: column; gap: 8px; }
+        .card .ch { display: flex; align-items: center; gap: 12px; font-size: 26px; font-weight: 900; color: #fff; }
+        .card .ch .ic { width: 44px; height: 44px; flex: none; border-radius: 50%; background: #fff; color: #050510; display: flex; align-items: center; justify-content: center; font-size: 20px; }
+        .card .cb { font-size: 23px; color: #aaaaaa; font-weight: 600; line-height: 1.3; }
+        .card .cf { font-size: 23px; color: #00e5ff; font-weight: 700; line-height: 1.25; }
+        .card .cf i { margin-right: 6px; }
+        .card.hl { border-color: rgba(0,229,255,0.55); background: rgba(0,229,255,0.06); }
+        /* dividers */
+        .divider-wrap { height: 700px; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+        .act { font-size: 22px; letter-spacing: 0.35em; text-transform: uppercase; color: #00e5ff; font-weight: 700; margin-bottom: 14px; }
+        .reveal .divider-wrap h1 { font-size: 84px; font-weight: 900; color: #fff; margin: 0 0 18px; }
+        .divider-wrap .sub { font-size: 28px; color: #aaaaaa; font-weight: 600; max-width: 900px; }
+        /* big numbers */
+        .big { font-size: 96px; font-weight: 900; line-height: 1; color: #fff; }
+        .big.c { color: #00e5ff; text-shadow: 0 0 24px rgba(0,229,255,0.45); }
+        .bigl { font-size: 21px; color: #aaaaaa; font-weight: 600; margin-top: 6px; line-height: 1.3; }
+        .src { font-size: 16px; color: #8a8a8a; font-weight: 400; margin-top: 10px; }
+        .reveal .fragment.fade-up { transform: translate(0, 20px); }
+        .reveal .fragment.fade-up.visible { transform: none; }
+
+    </style>
+</head>
+
+
+<body>
+    <div class="sci-logo-container">
+        <!-- Official SciEncephalon AI lockup (reversed, for dark backgrounds). Source: Dropbox /SciEncephalon/Brand/logo/lockup/lockup-horizontal-reversed.svg; copy in images/sciencephalon-ai-lockup-reversed.svg -->
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="81 207 773 165" class="sci-logo-lockup" width="1600" height="342" role="img" aria-label="SciEncephalon AI — We bring clarity to your ambiguity">
+        <defs>
+        <linearGradient id="sci-badge" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#00c2e8"/><stop offset="1" stop-color="#0076a3"/></linearGradient>
+        <linearGradient id="sci-div" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff"/><stop offset="0.28" stop-color="#00c2e8"/><stop offset="1" stop-color="#1a2744"/></linearGradient>
+        </defs>
+        <svg x="58" y="184" width="212" height="212" viewBox="0 0 200 200" overflow="visible"><defs>
+        <clipPath id="sci-lkc"><circle cx="100" cy="100" r="70"/></clipPath>
+        <linearGradient id="sci-lkf" gradientUnits="userSpaceOnUse" x1="100" y1="180" x2="100" y2="26">
+        <stop offset="0" stop-color="#94a3b8"/><stop offset=".52" stop-color="#00c2e8"/><stop offset="1" stop-color="#ffffff"/>
+        </linearGradient>
+        <radialGradient id="sci-lkb" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffffff" stop-opacity=".92"/><stop offset=".45" stop-color="#00c2e8" stop-opacity=".46"/><stop offset="1" stop-color="#00c2e8" stop-opacity="0"/></radialGradient>
+        <radialGradient id="sci-lks" cx=".5" cy=".5" r=".55"><stop offset="0" stop-color="#ffffff"/><stop offset=".42" stop-color="#ffffff"/><stop offset="1" stop-color="#00c2e8"/></radialGradient>
+        </defs>
+        <circle cx="100" cy="100" r="78" fill="none" stroke="#00c2e8" stroke-width="4.6"/>
+        <g clip-path="url(#sci-lkc)" fill="none" stroke="url(#sci-lkf)" stroke-width="7" stroke-linecap="round"><path d="M100 22 A39 39 0 0 0 100 100 A39 39 0 0 1 100 178"/><path d="M100 8 A53 53 0 0 0 100 114 A25 25 0 0 1 100 164"/><path d="M100 36 A25 25 0 0 0 100 86 A53 53 0 0 1 100 192"/></g>
+        <circle cx="100" cy="164" r="6" fill="#00c2e8"/>
+        <circle cx="100" cy="36" r="23" fill="url(#sci-lkb)"/>
+        <g transform="translate(100 36) scale(0.054) translate(-248 -288)">
+        <path fill="url(#sci-lks)" d="M248 64 C266 198 306 262 440 288 C306 314 266 378 248 512 C230 378 190 314 56 288 C190 262 230 198 248 64 Z"/></g></svg>
+        <text x="280" y="272" font-family="Audiowide, sans-serif" font-size="60" letter-spacing="0.5"><tspan fill="#00c2e8">Sci</tspan><tspan fill="#eef4fa">Encephalon</tspan></text>
+        <rect x="782" y="220" width="72" height="44" rx="22" fill="url(#sci-badge)"/>
+        <text x="818" y="250" font-family="Audiowide, sans-serif" font-size="23" fill="#ffffff" text-anchor="middle">AI</text>
+        <rect x="280" y="298" width="574" height="4" rx="2" fill="url(#sci-div)"/>
+        <text x="282" y="344" font-family="Quicksand, sans-serif" font-weight="500" font-size="27" fill="rgba(233,242,251,0.6)">We bring clarity to your ambiguity</text>
+        </svg>
+    </div>
+
+    <div class="global-slide-title"></div>
+
+    <div class="reveal">
+        <div class="slides">
+            <section data-markdown="slides.md" data-separator="^\n---\n$" data-separator-vertical="^\n--\n$"
+                data-separator-notes="^Note:">
+            </section>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/plugin/markdown/markdown.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/plugin/notes/notes.js"></script>
+
+    <script>
+        // Keep markdown path stable for reliable caching/CDN behavior (important on GitHub Pages)
+        const markdownSection = document.querySelector('[data-markdown]');
+        if (markdownSection && markdownSection.getAttribute('data-markdown') !== 'slides.md') {
+            markdownSection.setAttribute('data-markdown', 'slides.md');
+        }
+
+        function shouldAnimate(canvas) {
+            if (document.visibilityState !== 'visible') return false;
+            const op = canvas.style.opacity;
+            if (op === '0') return false;
+            if (op === '1') return true;
+            return parseFloat(getComputedStyle(canvas).opacity) > 0.01;
+        }
+
+        Reveal.initialize({
+            width: 1280, height: 850, margin: 0.1, minScale: 0.2, maxScale: 2.0,
+            hash: true, center: true, transition: 'fade', backgroundTransition: 'fade',
+            transitionSpeed: 'fast', // smoother slide changes
+            plugins: [RevealMarkdown, RevealNotes]
+        });
+
+        // Journey Map Animation (Slide 2, h=2)
+        function initJourneyMap() {
+            if (window._journeyMapReady) return;
+            window._journeyMapReady = true;
+
+            const canvas = document.createElement('canvas');
+            canvas.id = 'journey-map-canvas';
+            canvas.style.position = 'fixed';
+            canvas.style.top = '0';
+            canvas.style.left = '0';
+            canvas.style.width = '100vw';
+            canvas.style.height = '100vh';
+            canvas.style.zIndex = '-2';
+            canvas.style.pointerEvents = 'none';
+            document.body.appendChild(canvas);
+
+            const ctx = canvas.getContext('2d');
+            let width, height;
+
+            function resize() {
+                width = window.innerWidth;
+                height = window.innerHeight;
+                canvas.width = width;
+                canvas.height = height;
+            }
+            window.addEventListener('resize', resize);
+            resize();
+
+            const locations = [
+                { name: 'Nizamabad', x: 0.75, y: 0.40 },
+                { name: 'Hyderabad', x: 0.76, y: 0.48 },
+                { name: 'Rhode Island', x: 0.28, y: 0.35 },
+                { name: 'Massachusetts', x: 0.27, y: 0.31 },
+                { name: 'New Jersey', x: 0.26, y: 0.39 },
+                { name: 'Pennsylvania', x: 0.23, y: 0.40 },
+                { name: 'Florida', x: 0.25, y: 0.60 }
+            ];
+
+            let progress = 0; // 0 to locations.length - 1
+            let particles = [];
+
+            // Add stars background
+            const stars = Array.from({ length: 200 }, () => ({
+                x: Math.random(),
+                y: Math.random(),
+                size: Math.random() * 1.5,
+                alpha: Math.random()
+            }));
+
+            function draw() {
+                if (!shouldAnimate(canvas)) {
+                    requestAnimationFrame(draw);
+                    return;
+                }
+
+                ctx.clearRect(0, 0, width, height);
+                // Subtle dark background
+                ctx.fillStyle = 'rgba(0, 5, 20, 0.4)';
+                ctx.fillRect(0, 0, width, height);
+
+                // Draw starry nodes
+                stars.forEach(s => {
+                    ctx.fillStyle = `rgba(150, 200, 255, ${s.alpha * 0.5})`;
+                    ctx.beginPath();
+                    ctx.arc(s.x * width, s.y * height, s.size, 0, Math.PI * 2);
+                    ctx.fill();
+                    s.alpha += (Math.random() - 0.5) * 0.05;
+                    if (s.alpha > 1) s.alpha = 1; else if (s.alpha < 0) s.alpha = 0;
+                });
+
+                ctx.strokeStyle = 'rgba(0, 229, 255, 0.3)';
+                ctx.lineWidth = 1.5;
+                ctx.setLineDash([5, 5]);
+
+                // Draw path history
+                const pIndex = Math.floor(progress);
+                const pFract = progress - pIndex;
+
+                for (let i = 0; i < locations.length - 1; i++) {
+                    const start = locations[i];
+                    const end = locations[i + 1];
+                    const sx = start.x * width, sy = start.y * height;
+                    const ex = end.x * width, ey = end.y * height;
+
+                    const dist = Math.sqrt((ex - sx) ** 2 + (ey - sy) ** 2);
+                    const cp1x = sx + (ex - sx) * 0.3;
+                    const cp1y = Math.min(sy, ey) - dist * 0.2; // Arc upwards
+                    const cp2x = sx + (ex - sx) * 0.7;
+                    const cp2y = Math.min(sy, ey) - dist * 0.2;
+
+                    ctx.beginPath();
+                    ctx.moveTo(sx, sy);
+
+                    if (i < pIndex) {
+                        ctx.bezierCurveTo(cp1x, cp1y, cp2x, cp2y, ex, ey);
+                        ctx.stroke();
+                    } else if (i === pIndex) {
+                        ctx.save();
+                        ctx.beginPath();
+                        ctx.bezierCurveTo(cp1x, cp1y, cp2x, cp2y, ex, ey);
+                        ctx.strokeStyle = `rgba(0, 229, 255, ${pFract})`;
+                        ctx.stroke();
+                        ctx.restore();
+
+                        const t = pFract;
+                        const px = Math.pow(1 - t, 3) * sx + 3 * Math.pow(1 - t, 2) * t * cp1x + 3 * (1 - t) * t * t * cp2x + Math.pow(t, 3) * ex;
+                        const py = Math.pow(1 - t, 3) * sy + 3 * Math.pow(1 - t, 2) * t * cp1y + 3 * (1 - t) * t * t * cp2y + Math.pow(t, 3) * ey;
+
+                        particles.push({ x: px, y: py, life: 1, color: '#00e5ff' });
+                    }
+                }
+                ctx.setLineDash([]);
+
+                // Draw locations
+                locations.forEach((loc, i) => {
+                    const lx = loc.x * width;
+                    const ly = loc.y * height;
+
+                    if (i <= pIndex + (pFract > 0.05 ? 1 : 0)) {
+                        ctx.beginPath();
+                        ctx.arc(lx, ly, 4, 0, Math.PI * 2);
+                        ctx.fillStyle = '#ff0055';
+                        ctx.fill();
+
+                        // Radar ping
+                        const ping = (Date.now() % 2000) / 2000;
+                        ctx.beginPath();
+                        ctx.arc(lx, ly, 4 + ping * 20, 0, Math.PI * 2);
+                        ctx.strokeStyle = `rgba(255, 0, 85, ${1 - ping})`;
+                        ctx.stroke();
+
+                        ctx.fillStyle = '#ffffff';
+                        ctx.font = 'bold 12px Arial';
+                        ctx.fillText(loc.name, lx + 10, ly + 20);
+                    }
+                });
+
+                // Update and draw path particles
+                particles = particles.filter(p => p.life > 0);
+                particles.forEach(p => {
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, 2.5, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(0, 229, 255, ${p.life})`;
+                    ctx.fill();
+                    p.life -= 0.03;
+                    p.x += (Math.random() - 0.5) * 3;
+                    p.y += (Math.random() - 0.5) * 3;
+                });
+
+                progress += 0.003;
+                if (progress >= locations.length - 1) {
+                    progress = 0; // loop
+                }
+
+                requestAnimationFrame(draw);
+            }
+            draw();
+        }
+
+
+        function updateLogoPosition() {
+            const h = Reveal.getIndices().h;
+            const logo = document.querySelector('.sci-logo-container');
+            if (h === 0) { logo.classList.remove('small-logo'); } else { logo.classList.add('small-logo'); }
+            const jmCanvas = document.getElementById('journey-map-canvas');
+            if (h === 2) { // Who am I toggle
+                initJourneyMap();
+                const c = document.getElementById('journey-map-canvas');
+                if (c) c.style.opacity = '1';
+            } else if (jmCanvas) { jmCanvas.style.opacity = '0'; }
+        }
+
+        Reveal.on('ready', updateLogoPosition);
+        Reveal.on('slidechanged', updateLogoPosition);
+    </script>
+</body>
+
+</html>

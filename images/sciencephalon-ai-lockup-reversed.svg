@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="81 207 773 165" width="1600" height="342" role="img" aria-label="SciEncephalon AI horizontal lockup on transparent light">
+<defs><style>@import url('https://fonts.googleapis.com/css2?family=Audiowide&amp;family=Quicksand:wght@500&amp;display=swap');</style></defs>
+<defs>
+<linearGradient id="badge" x1="0" y1="0" x2="1" y2="0">
+<stop offset="0" stop-color="#00c2e8"/><stop offset="1" stop-color="#0076a3"/></linearGradient>
+<linearGradient id="div" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff"/><stop offset="0.28" stop-color="#00c2e8"/><stop offset="1" stop-color="#1a2744"/></linearGradient>
+</defs>
+<svg x="58" y="184" width="212" height="212" viewBox="0 0 200 200" overflow="visible"><defs>
+<clipPath id="lkc"><circle cx="100" cy="100" r="70"/></clipPath>
+<linearGradient id="lkf" gradientUnits="userSpaceOnUse" x1="100" y1="180" x2="100" y2="26">
+<stop offset="0" stop-color="#94a3b8"/><stop offset=".52" stop-color="#00c2e8"/><stop offset="1" stop-color="#ffffff"/>
+</linearGradient>
+<radialGradient id="lkb" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffffff" stop-opacity=".92"/><stop offset=".45" stop-color="#00c2e8" stop-opacity=".46"/><stop offset="1" stop-color="#00c2e8" stop-opacity="0"/></radialGradient>
+<radialGradient id="lks" cx=".5" cy=".5" r=".55"><stop offset="0" stop-color="#ffffff"/><stop offset=".42" stop-color="#ffffff"/><stop offset="1" stop-color="#00c2e8"/></radialGradient>
+</defs>
+<circle cx="100" cy="100" r="78" fill="none" stroke="#00c2e8" stroke-width="4.6"/>
+<g clip-path="url(#lkc)" fill="none" stroke="url(#lkf)" stroke-width="7" stroke-linecap="round"><path d="M100 22 A39 39 0 0 0 100 100 A39 39 0 0 1 100 178"/><path d="M100 8 A53 53 0 0 0 100 114 A25 25 0 0 1 100 164"/><path d="M100 36 A25 25 0 0 0 100 86 A53 53 0 0 1 100 192"/></g>
+<circle cx="100" cy="164" r="6" fill="#00c2e8"/>
+<circle cx="100" cy="36" r="23" fill="url(#lkb)"/>
+<g transform="translate(100 36) scale(0.054) translate(-248 -288)">
+<path fill="url(#lks)" d="M248 64 C266 198 306 262 440 288 C306 314 266 378 248 512 C230 378 190 314 56 288 C190 262 230 198 248 64 Z"/></g></svg>
+<text x="280" y="272" font-family="Audiowide, sans-serif" font-size="60" letter-spacing="0.5"><tspan fill="#00c2e8">Sci</tspan><tspan fill="#eef4fa">Encephalon</tspan></text>
+<rect x="782" y="220" width="72" height="44" rx="22" fill="url(#badge)"/>
+<text x="818" y="250" font-family="Audiowide, sans-serif" font-size="23" fill="#ffffff" text-anchor="middle">AI</text>
+<rect x="280" y="298" width="574" height="4" rx="2" fill="url(#div)"/>
+<text x="282" y="344" font-family="Quicksand, sans-serif" font-weight="500" font-size="27" fill="rgba(233,242,251,0.6)">We bring clarity to your ambiguity</text>
+</svg>
