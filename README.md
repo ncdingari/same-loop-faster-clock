@@ -5,16 +5,24 @@ A Reveal.js seminar deck for faculty colleagues (physics, chemistry, mathematics
 
 Thesis: the research loop (question → prior art → hypothesis → test → write → criticism) is centuries old. AI speeds up each turn of it, and verification becomes the bottleneck.
 
-## Structure (31 slides)
+## Structure (16 slides, pyramid principle)
 
-- Opening: title, academic lineage, career map (reused from *Equations to Intelligence*), the patent-examiner hook, the loop, and the history timeline
-- Act 1, "How we work today": time-use data and where the friction sits in the loop, plus advising, teaching and service
-- Act 2, "How we could work with AI": one slide per stage. Each shows today vs. with AI, examples from four disciplines, and what you still verify
-- Case study, pitfalls, five Monday habits, close, and questions
+Governing message: AI speeds every turn of an old research loop, so verification becomes the bottleneck.
+
+1. Title · 2. Academic lineage · 3. Who am I? (reused from *Equations to Intelligence*)
+4. Executive summary: the answer up front, three pillars
+5–7. The loop and today's baseline: patent-examiner hook with the history timeline, the six-stage loop, faculty time-use data
+8–9. Pillar 1, Discover: today vs. with AI vs. what you verify; deep dive on the novelty false negative
+10–11. Pillar 2, Do: derivations, experiments, simulation, analysis; deep dive on checking a simulation against a known answer
+12. Pillar 3, Disseminate & serve: writing, publishing, grants, advising, teaching, refereeing
+13–15. So what: verification is the bottleneck, case study, close with five habits
+16. Questions, with QR codes to Google Scholar, arXiv, ResearchGate and ORCID
+
+The 31-slide first version is tagged `v1-31-slides`.
 
 ## Project layout
 
-- `index.html`: Reveal.js runtime, theme (matching *Equations to Intelligence*), the SciEncephalon AI wordmark, and the journey-map animation on slide 3.
+- `index.html`: Reveal.js runtime, theme (matching *Equations to Intelligence*), the official SciEncephalon AI logo, and the journey-map animation on slide 3.
 - `slides.md`: slide content, separated by `---`. Speaker notes follow `Note:` and list their sources.
 - `images/`: portraits and logos reused from the intro deck. Every diagram is HTML, CSS or inline SVG.
 
