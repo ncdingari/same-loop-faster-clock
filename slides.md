@@ -6,7 +6,7 @@
 
 #### What AI Changes, and Does Not Change, in How Science Gets Done
 
-<p style="font-size: 0.9em; opacity: 0.8; margin-top: 1.2em;">Narahara (Chari) Dingari, Ph.D.</p>
+<p style="font-size: 0.9em; opacity: 0.8; margin-top: 1.2em;">Narahara Chari Dingari, Ph.D.</p>
 <p style="font-size: 0.6em; font-weight:600; color:#aaaaaa; margin-top: 0.2em;">Department of Data Science, Worcester Polytechnic Institute</p>
 
 Note:
@@ -467,9 +467,17 @@ Sources: https://calteches.library.caltech.edu/51/2/CargoCult.htm
 
 ---
 
-<div class="sl" data-id="questions"><div class="divider-wrap"><i class="fa-solid fa-comments accent" style="font-size:90px;margin-bottom:30px"></i>
-<h1 style="font-size:96px;font-weight:900">Questions<span class="accent">?</span></h1>
-<div class="sub">Narahara (Chari) Dingari, Ph.D. · WPI Data Science</div></div></div>
+<div class="sl" data-id="questions"><div class="divider-wrap"><i class="fa-solid fa-comments accent" style="font-size:64px;margin-bottom:16px"></i>
+<h1 style="font-size:88px;font-weight:900">Questions<span class="accent">?</span></h1>
+<div class="sub">Narahara Chari Dingari, Ph.D. · WPI Data Science</div>
+<div class="qr-row">
+<a class="qr-card" href="https://scholar.google.com/citations?user=dC24-QsAAAAJ"><span class="qr-box"><img src="images/qr-scholar.svg" alt="QR code: Google Scholar profile"></span><span class="qr-label"><i class="fa-solid fa-graduation-cap"></i> Google Scholar</span></a>
+<a class="qr-card" href="https://arxiv.org/search/?query=Narahara+Dingari&amp;searchtype=author"><span class="qr-box"><img src="images/qr-arxiv.svg" alt="QR code: arXiv papers"></span><span class="qr-label"><i class="fa-solid fa-file-lines"></i> arXiv</span></a>
+<a class="qr-card" href="https://www.researchgate.net/profile/Narahara-Chari-Dingari"><span class="qr-box"><img src="images/qr-researchgate.svg" alt="QR code: ResearchGate profile"></span><span class="qr-label"><i class="fa-brands fa-researchgate"></i> ResearchGate</span></a>
+<a class="qr-card" href="https://orcid.org/0009-0006-9351-3375"><span class="qr-box"><img src="images/qr-orcid.svg" alt="QR code: ORCID record"></span><span class="qr-label"><i class="fa-brands fa-orcid"></i> ORCID</span></a>
+</div></div></div>
 Note:
-Thank you. I'd love to hear your questions and your disagreements. To start the conversation, here are a few I'd welcome. Which stage of your own loop would you most like to shorten, and what would you need to see in order to trust the result? Where in your field is the vocabulary-shift problem worst, so that two communities describe the same result in different words? What should a department's policy look like for students' use of AI in theses and papers, and how should it handle disclosure? And what verification checks does your discipline already have, such as limiting cases, controls, or replication, that we should deliberately carry over to AI-assisted work? If you'd rather talk about a specific tool category, such as semantic search, symbolic algebra, proof assistants, or lab automation, I'm happy to go deeper there. I'm also glad to stay afterward and compare notes on what has worked, and what has gone wrong, in your own groups.
+Thank you. I'd love to hear your questions and your disagreements. To start the conversation, here are a few I'd welcome. Which stage of your own loop would you most like to shorten, and what would you need to see in order to trust the result? Where in your field is the vocabulary-shift problem worst, so that two communities describe the same result in different words? What should a department's policy look like for students' use of AI in theses and papers, and how should it handle disclosure? And what verification checks does your discipline already have, such as limiting cases, controls, or replication, that we should deliberately carry over to AI-assisted work? If you'd rather talk about a specific tool category, such as semantic search, symbolic algebra, proof assistants, or lab automation, I'm happy to go deeper there. I'm also glad to stay afterward and compare notes on what has worked, and what has gone wrong, in your own groups. The QR codes on this slide link to my Google Scholar, arXiv, ResearchGate and ORCID pages.
+
+Profile links: https://scholar.google.com/citations?user=dC24-QsAAAAJ ; https://arxiv.org/search/?query=Narahara+Dingari&searchtype=author ; https://www.researchgate.net/profile/Narahara-Chari-Dingari ; https://orcid.org/0009-0006-9351-3375
 

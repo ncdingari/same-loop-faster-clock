@@ -1,7 +1,7 @@
 # Same Loop, Faster Clock
 
 **What AI Changes, and Does Not Change, in How Science Gets Done**
-A Reveal.js seminar deck for faculty colleagues (physics, chemistry, mathematics, biology) by Narahara (Chari) Dingari, Ph.D. About 45 minutes plus Q&A.
+A Reveal.js seminar deck for faculty colleagues (physics, chemistry, mathematics, biology) by Narahara Chari Dingari, Ph.D. About 45 minutes plus Q&A.
 
 Thesis: the research loop (question → prior art → hypothesis → test → write → criticism) is centuries old. AI speeds up each turn of it, and verification becomes the bottleneck.
 
