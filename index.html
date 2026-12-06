@@ -107,6 +107,29 @@
         .take { margin-top: 20px; font-size: 27px; font-weight: 900; color: #ffd700; }
         .take i { margin-right: 10px; }
 
+        /* Loop animation (slide 6): a cyan highlight travels around the six stages, then settles */
+        .lp .lp-node { background: #ffffff; color: #050510; box-shadow: 0 0 0 6px #050510; transition: background .35s, color .35s, box-shadow .35s, transform .35s; }
+        .lp .lp-lab { color: #ffffff; transition: color .35s, text-shadow .35s; }
+        .lp .lp-arc { fill: none; stroke: #00e5ff; stroke-width: 6; stroke-linecap: round; stroke-dasharray: 1 1; stroke-dashoffset: 1; opacity: 0; filter: drop-shadow(0 0 6px rgba(0,229,255,0.9)); }
+        .lp.running .lp-node { background: #3a3a48; color: #8a8a96; }
+        .lp.running .lp-lab { color: #8a8a96; }
+        .lp.running .lp-g.on .lp-node { background: #00e5ff; color: #050510; transform: scale(1.12); box-shadow: 0 0 0 6px #050510, 0 0 28px 6px rgba(0,229,255,0.75); }
+        .lp.running .lp-g.on .lp-lab { color: #00e5ff; text-shadow: 0 0 14px rgba(0,229,255,0.6); }
+        .lp.running .lp-arc.on { opacity: 1; stroke-dashoffset: 0; transition: stroke-dashoffset .62s linear, opacity .1s; }
+        .lp.settled .lp-node, html.print-pdf .lp .lp-node { background: #ffffff; color: #050510; box-shadow: 0 0 0 6px #050510, 0 0 18px 3px rgba(0,229,255,0.45); }
+        .lp.settled .lp-lab, html.print-pdf .lp .lp-lab { color: #ffffff; }
+        .lp.settled .lp-arc, html.print-pdf .lp .lp-arc { opacity: 0.55; stroke-dashoffset: 0; transition: opacity .8s; }
+        .lp.settled .lp-arcs { animation: lp-pulse 3.2s ease-in-out infinite; }
+        @keyframes lp-pulse { 0%, 100% { opacity: 0.75; } 50% { opacity: 1; } }
+        @media print { .lp .lp-node { background: #fff !important; color: #050510 !important; } .lp .lp-arc { opacity: 0.55 !important; stroke-dashoffset: 0 !important; } .lp .lp-arcs { animation: none !important; } }
+        /* Pillar tracker: brief one-time glow on the current stage when a slide is entered */
+        .reveal .slides section.present .trk span.on { animation: trk-glow 1.4s ease-out 0.2s 1; }
+        @keyframes trk-glow { 0% { box-shadow: 0 0 0 0 rgba(0,229,255,0.0); } 35% { box-shadow: 0 0 18px 4px rgba(0,229,255,0.75); } 100% { box-shadow: 0 0 0 0 rgba(0,229,255,0.0); } }
+        @media (prefers-reduced-motion: reduce) {
+            .lp .lp-node, .lp .lp-lab, .lp .lp-arc { transition: none !important; }
+            .lp.settled .lp-arcs, .reveal .slides section.present .trk span.on { animation: none !important; }
+        }
+
         .global-slide-title {
             position: fixed;
             top: 30px;
@@ -779,6 +802,47 @@
 
         Reveal.on('ready', updateLogoPosition);
         Reveal.on('slidechanged', updateLogoPosition);
+    </script>
+    <script>
+    // Loop animation: travel stage by stage around the loop (two circuits), then settle with all stages softly lit.
+    (function () {
+        var STEP = 700, N = 6, CIRCUITS = 2, timers = [];
+        var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        function reset() {
+            timers.forEach(clearTimeout); timers = [];
+            document.querySelectorAll('.lp').forEach(function (lp) {
+                lp.classList.remove('running', 'settled');
+                lp.querySelectorAll('.on').forEach(function (e) { e.classList.remove('on'); });
+            });
+        }
+        function byIndex(list) { return Array.prototype.slice.call(list).sort(function (a, b) { return a.dataset.i - b.dataset.i; }); }
+        function run(slide) {
+            reset();
+            var lp = slide && slide.querySelector('.lp');
+            if (!lp) return;
+            if (reduce || document.documentElement.classList.contains('print-pdf')) { lp.classList.add('settled'); return; }
+            var groups = byIndex(lp.querySelectorAll('.lp-g')), arcs = byIndex(lp.querySelectorAll('.lp-arc'));
+            lp.classList.add('running');
+            for (var k = 0; k <= N * CIRCUITS; k++) {
+                (function (k) {
+                    timers.push(setTimeout(function () {
+                        var i = k % N;
+                        groups.forEach(function (g, j) { g.classList.toggle('on', j === i); });
+                        arcs.forEach(function (a) { a.classList.remove('on'); });
+                        if (k < N * CIRCUITS) { void arcs[i].getBoundingClientRect(); arcs[i].classList.add('on'); }
+                    }, 300 + k * STEP));
+                })(k);
+            }
+            timers.push(setTimeout(function () {
+                groups.forEach(function (g) { g.classList.remove('on'); });
+                arcs.forEach(function (a) { a.classList.remove('on'); });
+                lp.classList.remove('running'); lp.classList.add('settled');
+            }, 300 + (N * CIRCUITS + 1) * STEP));
+        }
+        Reveal.on('ready', function (e) { run(e.currentSlide); });
+        Reveal.on('slidechanged', function (e) { run(e.currentSlide); });
+        if (Reveal.isReady && Reveal.isReady()) run(Reveal.getCurrentSlide());
+    })();
     </script>
 </body>
 
