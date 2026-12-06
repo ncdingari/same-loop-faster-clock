@@ -123,11 +123,25 @@
         @keyframes lp-pulse { 0%, 100% { opacity: 0.75; } 50% { opacity: 1; } }
         @media print { .lp .lp-node { background: #fff !important; color: #050510 !important; } .lp .lp-arc { opacity: 0.55 !important; stroke-dashoffset: 0 !important; } .lp .lp-arcs { animation: none !important; } }
         /* Pillar tracker: brief one-time glow on the current stage when a slide is entered */
+        /* Outer ring (advising, teaching, service): one slower sweep after the inner circuits, then soft settle */
+        .lp .lp-ring-trail, .lp .lp-ring-head { fill: none; stroke: #00e5ff; stroke-linecap: round; opacity: 0; }
+        .lp .lp-ring-trail { stroke-width: 3; stroke-dasharray: 1 1; stroke-dashoffset: 1; }
+        .lp .lp-ring-head { stroke-width: 7; stroke-dasharray: 0.05 0.95; stroke-dashoffset: 0.05; filter: drop-shadow(0 0 8px rgba(0,229,255,0.95)); }
+        .lp.outer-run .lp-ring-trail { opacity: 0.8; animation: lp-ring-draw 6.6s linear forwards; }
+        .lp.outer-run .lp-ring-head { opacity: 1; animation: lp-ring-head 6.6s linear forwards; }
+        .lp.outer-run .lp-center > div + div { color: #00e5ff !important; text-shadow: 0 0 14px rgba(0,229,255,0.55); }
+        .lp .lp-center > div + div { transition: color .6s, text-shadow .6s; }
+        @keyframes lp-ring-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+        @keyframes lp-ring-head { from { stroke-dashoffset: 0.05; } to { stroke-dashoffset: -0.95; } }
+        .lp.outer-done .lp-ring-trail, html.print-pdf .lp .lp-ring-trail { opacity: 0.45; stroke-dashoffset: 0; transition: opacity .8s; }
+        .lp.outer-done .lp-outer { animation: lp-pulse 3.2s ease-in-out infinite; }
+        @media print { .lp .lp-ring-trail { opacity: 0.45 !important; stroke-dashoffset: 0 !important; animation: none !important; } .lp .lp-ring-head { opacity: 0 !important; animation: none !important; } .lp .lp-outer { animation: none !important; } }
         .reveal .slides section.present .trk span.on { animation: trk-glow 1.4s ease-out 0.2s 1; }
         @keyframes trk-glow { 0% { box-shadow: 0 0 0 0 rgba(0,229,255,0.0); } 35% { box-shadow: 0 0 18px 4px rgba(0,229,255,0.75); } 100% { box-shadow: 0 0 0 0 rgba(0,229,255,0.0); } }
         @media (prefers-reduced-motion: reduce) {
             .lp .lp-node, .lp .lp-lab, .lp .lp-arc { transition: none !important; }
             .lp.settled .lp-arcs, .reveal .slides section.present .trk span.on { animation: none !important; }
+            .lp .lp-ring-trail, .lp .lp-ring-head, .lp .lp-center > div + div, .lp.outer-done .lp-outer { animation: none !important; transition: none !important; }
         }
 
         .global-slide-title {
@@ -811,7 +825,7 @@
         function reset() {
             timers.forEach(clearTimeout); timers = [];
             document.querySelectorAll('.lp').forEach(function (lp) {
-                lp.classList.remove('running', 'settled');
+                lp.classList.remove('running', 'settled', 'outer-run', 'outer-done');
                 lp.querySelectorAll('.on').forEach(function (e) { e.classList.remove('on'); });
             });
         }
@@ -820,7 +834,7 @@
             reset();
             var lp = slide && slide.querySelector('.lp');
             if (!lp) return;
-            if (reduce || document.documentElement.classList.contains('print-pdf')) { lp.classList.add('settled'); return; }
+            if (reduce || document.documentElement.classList.contains('print-pdf')) { lp.classList.add('settled', 'outer-done'); return; }
             var groups = byIndex(lp.querySelectorAll('.lp-g')), arcs = byIndex(lp.querySelectorAll('.lp-arc'));
             lp.classList.add('running');
             for (var k = 0; k <= N * CIRCUITS; k++) {
@@ -838,6 +852,10 @@
                 arcs.forEach(function (a) { a.classList.remove('on'); });
                 lp.classList.remove('running'); lp.classList.add('settled');
             }, 300 + (N * CIRCUITS + 1) * STEP));
+            // Outer ring: starts as the inner loop settles, one sweep at ~1.1 s per 60-degree segment, then settles.
+            var OUTER_START = 300 + (N * CIRCUITS + 1) * STEP, OUTER_DUR = 6600;
+            timers.push(setTimeout(function () { void lp.getBoundingClientRect(); lp.classList.add('outer-run'); }, OUTER_START));
+            timers.push(setTimeout(function () { lp.classList.remove('outer-run'); lp.classList.add('outer-done'); }, OUTER_START + OUTER_DUR + 100));
         }
         Reveal.on('ready', function (e) { run(e.currentSlide); });
         Reveal.on('slidechanged', function (e) { run(e.currentSlide); });
