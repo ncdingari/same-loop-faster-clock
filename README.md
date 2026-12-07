@@ -9,7 +9,7 @@ Thesis: the research loop (question → prior art → hypothesis → test → wr
 
 Governing message: AI speeds every turn of an old research loop, so verification becomes the bottleneck.
 
-1. Title · 2. Academic lineage · 3. Who am I? (reused from *Equations to Intelligence*)
+1. Title · 2. Academic lineage · 3. From Quantum Physics to AI Leadership (reused from *Equations to Intelligence*)
 4. Executive summary: the answer up front, three pillars
 5–7. The loop and today's baseline: patent-examiner hook with the history timeline, the six-stage loop, faculty time-use data
 8–9. Pillar 1, Discover: today vs. with AI vs. what you verify; deep dive on the novelty false negative

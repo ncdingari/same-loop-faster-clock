@@ -86,7 +86,7 @@ Before the content, a quick look at where I come from, scientifically. This is m
 
 <!-- .slide: data-transition="slide-in slide-out" -->
 
-<h2 style="font-size: 1.3em;">Who am I?</h2>
+<h2 style="font-size: 1.3em;">From Quantum Physics to AI Leadership</h2>
 <br>
 <div class="ancestry-container" style="margin-top: -30px;">
 <style>
