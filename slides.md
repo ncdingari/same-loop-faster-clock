@@ -15,7 +15,7 @@ Good afternoon, everyone, and thank you for having me. I'm Chari Dingari, and I 
 
 ---
 
-<!-- .slide: data-transition="slide-in slide-out" -->
+<!-- .slide: data-transition="slide-in slide-out" data-visibility="hidden" -->
 
 <h2 style="font-size: 1.3em;">Einstein is my <span class="accent">Academic</span> Ancestor</h2>
 
@@ -84,7 +84,7 @@ Before the content, a quick look at where I come from, scientifically. This is m
 
 ---
 
-<!-- .slide: data-transition="slide-in slide-out" -->
+<!-- .slide: data-transition="slide-in slide-out" data-visibility="hidden" data-journey-map="true" -->
 
 <h2 style="font-size: 1.3em;">From Quantum Physics to AI Leadership</h2>
 <br>
